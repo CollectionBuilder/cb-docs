@@ -7,9 +7,6 @@ lazyload: true
 
 # CJK search, static IIIF and a museum theme for CollectionBuilder: a short walkthrough
 
-Satoru Nakamura (The University of Tokyo)
-
-
 This walkthrough starts from a new CollectionBuilder-CSV (CB-CSV) project, loads a small collection of Chinese, Japanese and Korean materials, and adds three cb-add-ons, one at a time:
 
 1. **CJK Search**: search that works for Chinese, Japanese and Korean text
@@ -422,5 +419,3 @@ Notes:
 - Each add-on's README: all the options, how to prepare CJK metadata, how to make your own theme.
 - [CB-multilingual](https://github.com/CollectionBuilder/cb-multilingual) ([site](https://collectionbuilder.github.io/cb-multilingual/)): the same add-ons in a template with several interface languages.
 - The plugins in `_plugins/cjk_index/` and `_plugins/static_iiif/`, and the theme files, are copies. Send fixes to their own repositories ([cjk_index](https://github.com/nakamura196/cjk_index), [static_iiif](https://github.com/nakamura196/static_iiif), [cb-museum-theme](https://github.com/nakamura196/cb-museum-theme)); each add-on's README explains how to update the copies.
-
-Text: CC BY-SA 4.0. Code examples: MIT.
