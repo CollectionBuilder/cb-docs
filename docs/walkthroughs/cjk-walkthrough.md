@@ -2,6 +2,7 @@
 title: CJK Add-ons Walkthrough
 parent: Walkthroughs
 nav_order: 6
+lazyload: true
 ---
 
 # CJK search, static IIIF and a museum theme for CollectionBuilder: a short walkthrough
@@ -111,12 +112,12 @@ The images come from the university's IIIF server, which can be slow: thumbnails
 
 The home page looks like this: CB-CSV's own look, with a plate of lilies as the featured image.
 
-![CB-CSV home page with the sample data]({{ '/assets/images/cjk-walkthrough/00-start-home.png' | relative_url }})
+{% include feature/image.html img="cjk-walkthrough-00-start-home.png" alt="CB-CSV home page with the sample data" border=true %}
 
 Now type 実録 ("veritable records") in the search box.
 **You get 0 results**, although one title contains exactly these two characters. (An English word such as `Veritable` finds the same item.) That is the first thing we fix.
 
-![Stock CB-CSV search: 0 results for 実録]({{ '/assets/images/cjk-walkthrough/01-start-search.png' | relative_url }})
+{% include feature/image.html img="cjk-walkthrough-01-start-search.png" alt="Stock CB-CSV search: 0 results for 実録" border=true %}
 
 ## 1. CJK Search
 
@@ -175,11 +176,11 @@ The filter box on the browse page follows the same rules.
 
 実録 now finds the item, with the match marked in the original title.
 
-![After adding CJK Search: 1 result for 実録]({{ '/assets/images/cjk-walkthrough/10-cjk-search.png' | relative_url }})
+{% include feature/image.html img="cjk-walkthrough-10-cjk-search.png" alt="After adding CJK Search: 1 result for 実録" border=true %}
 
 図譜 also finds the titles written 圖譜.
 
-![図譜 finds 圖譜]({{ '/assets/images/cjk-walkthrough/11-cjk-search-zuhu.png' | relative_url }})
+{% include feature/image.html img="cjk-walkthrough-11-cjk-search-zuhu.png" alt="図譜 finds 圖譜" border=true %}
 
 ### Notes
 
@@ -215,7 +216,7 @@ This add-on makes a manifest for each item that has images in `objects/`, when t
 - The Tokyo items with a `manifest` column (the other 9) use the same layout, with the university's manifest.
 - Four of the Idaho items, those with an image in `objects/` (such as `demo_001`), get a manifest too. Their item pages do not change, as their `display_template` is not `iiif`.
 
-![Item page of local_gunpo09: the three-page book in Universal Viewer]({{ '/assets/images/cjk-walkthrough/20-iiif-item.png' | relative_url }})
+{% include feature/image.html img="cjk-walkthrough-20-iiif-item.png" alt="Item page of local_gunpo09: the three-page book in Universal Viewer" border=true %}
 
 Open the site at `localhost`, not `127.0.0.1`. The manifests carry the site's full address, and `jekyll s` uses `http://localhost:4000`.
 
@@ -317,7 +318,7 @@ The styles work through Bootstrap's CSS variables, so CB-CSV's own pages follow 
 
    The page shows a large search box with the example queries, and a grid of the items.
 
-   ![The home page with the home-museum layout]({{ '/assets/images/cjk-walkthrough/32-modern-home-museum.png' | relative_url }})
+   {% include feature/image.html img="cjk-walkthrough-32-modern-home-museum.png" alt="The home page with the home-museum layout" border=true %}
 
 5. Restart the server.
 
@@ -329,15 +330,15 @@ The styles work through Bootstrap's CSS variables, so CB-CSV's own pages follow 
 
 The browse page:
 
-![The browse page with the theme]({{ '/assets/images/cjk-walkthrough/30-modern-browse.png' | relative_url }})
+{% include feature/image.html img="cjk-walkthrough-30-modern-browse.png" alt="The browse page with the theme" border=true %}
 
 After clicking the moon button:
 
-![Dark colours]({{ '/assets/images/cjk-walkthrough/31-modern-dark.png' | relative_url }})
+{% include feature/image.html img="cjk-walkthrough-31-modern-dark.png" alt="Dark colours" border=true %}
 
 An item page. The viewer from step 2 sits inside the same look.
 
-![An item page with the theme]({{ '/assets/images/cjk-walkthrough/33-modern-item.png' | relative_url }})
+{% include feature/image.html img="cjk-walkthrough-33-modern-item.png" alt="An item page with the theme" border=true %}
 
 To remove the theme, undo the edits in step 2.
 
