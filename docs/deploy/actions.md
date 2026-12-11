@@ -56,6 +56,9 @@ If a red "X" appears next to your commit, the build failed and your updates will
 
 ### Build Errors
 
+If you are getting build failures, first check your project's "Gemfile" and see if it is up to date with the current [CollectionBuilder-CSV Gemfile](https://github.com/CollectionBuilder/collectionbuilder-csv/blob/main/Gemfile).
+Second, try replacing the contents of your GitHub Action workflow file with the content of this working version ["cb-build.yml"](https://github.com/CollectionBuilder/cb-csv-build-action/blob/main/cb-build.yml).
+
 *As of May 2026, the default "jekyll.yml" starter workflow SOMETIMES fails and gives errors!*
 To fix, it is necessary to update the version of Ruby listed in the "jekyll.yml" action file. 
 In the editor window, scroll down to the around line 40 where it says `ruby-version: '3.1'`. Update the value to `ruby-version: '3.4'`.
