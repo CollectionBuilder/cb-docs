@@ -17,16 +17,6 @@ You can use a pre-made template file to set up Actions to build your site, so th
 1. Ensure your repository is public. Your repository must be public to use GitHub Pages unless you have a paid account (most users make their projects public anyway!).
 2. Edit your "_config.yml" to ensure the `url` and `baseurl` values are set correctly for hosting on GitHub Pages following the pattern `url: https://username.github.io` and `baseurl: /repository-name`. Note, the default action will NOT build your site to a different location, the url and baseurl must match your actual repository details!
 
-Some accounts may have GitHub Actions disabled by default. 
-If you do not see the "Actions" tab in your repository's navigation (in between "Discussions" and "Projects"), it will need to be turned on first.
-Visit the repository's "Settings", click on "Actions" in the left side nav menu, select "Allow all actions", and click "Save".
-
-*Notes about Gemfile:* 
-Make sure your project has a "Gemfile". CollectionBuilder templates have one by default so this generally should not be an issue!
-When developing a project on your local computer, bundler will read the Gemfile and generate a "Gemfile.lock" file recording the exact versions of all Gems used. 
-By default CB has this file listed in the ".gitignore", thus it is not committed to your repository and is only kept on your local machine.
-The lock file is specific to your OS, so unless you ensure the requirements for the container type used in the Action are added (i.e. usually Ubuntu 24.04) it will likely result in Action errors if committed to your repository.
-
 ## Activate GitHub Pages
 
 1. On your project repository's home page, click the "Settings" button (appears on the right along the tabs above the code area).
@@ -58,18 +48,28 @@ If a red "X" appears next to your commit, the build failed and your updates will
 
 If you are getting build failures, first check your project's "Gemfile" and see if it is up to date with the current [CollectionBuilder-CSV Gemfile](https://github.com/CollectionBuilder/collectionbuilder-csv/blob/main/Gemfile).
 Second, try replacing the contents of your GitHub Action workflow file with the content of this working version ["cb-build.yml"](https://github.com/CollectionBuilder/cb-csv-build-action/blob/main/cb-build.yml).
+{:.alert .alert-red}
 
-*As of May 2026, the default "jekyll.yml" starter workflow SOMETIMES fails and gives errors!*
+*Notes about Gemfile:* 
+Make sure your project has a "Gemfile". CollectionBuilder templates have one by default so this generally should not be an issue!
+When developing a project on your local computer, bundler will read the Gemfile and generate a "Gemfile.lock" file recording the exact versions of all Gems used. 
+By default CB has this file listed in the ".gitignore", thus it is not committed to your repository and is only kept on your local machine.
+The lock file is specific to your OS, so unless you ensure the requirements for the container type used in the Action are added (i.e. usually Ubuntu 24.04) it will likely result in Action errors if committed to your repository.
+
+*Some accounts may have GitHub Actions disabled by default.*
+If you do not see the "Actions" tab in your repository's navigation (in between "Discussions" and "Projects"), it will need to be turned on first.
+Visit the repository's "Settings", click on "Actions" in the left side nav menu, select "Allow all actions", and click "Save".
+
+*As of May 2026, the default "jekyll.yml" starter workflow usually fails and gives errors!*
 To fix, it is necessary to update the version of Ruby listed in the "jekyll.yml" action file. 
 In the editor window, scroll down to the around line 40 where it says `ruby-version: '3.1'`. Update the value to `ruby-version: '3.4'`.
-{:.alert .alert-red}
 
 *As of January 2025, the default "jekyll.yml" starter workflow is broken in projects set up before 2025-01-14!* 
 Due to [changes in the ubuntu-latest image](https://github.com/actions/runner-images/issues/10636), the GitHub Action will end up with errors in existing repositories. 
 To fix it, edit the file ".github/workflows/jekyll.yml" in your repository. 
-On line 37, replace `uses: ruby/setup-ruby@8575951200e472d5f2d95c625da0c7bec8217c42 # v1.161.0` with `uses: ruby/setup-ruby@v1.207.0`.
+On line 37, replace `uses: ruby/setup-ruby@8575951200e472d5f2d95c625da0c7bec8217c42 # v1.161.0` with `uses: ruby/setup-ruby@v1`.
 This should fix the error!
-Alternatively, replace the whole file with a fresh copy of the default [jekyll.yml starter action](https://github.com/actions/starter-workflows/blob/main/pages/jekyll.yml).
+Alternatively, replace the whole file with a fresh copy of the update CB version ["cb-build.yml"](https://github.com/CollectionBuilder/cb-csv-build-action/blob/main/cb-build.yml).
 New projects set up after 2025-01-14 are not impacted.
 
 Some errors in your project can cause the Jekyll build fail, for example an extra space before keys in "_config.yml" or unclosed Liquid tags.
